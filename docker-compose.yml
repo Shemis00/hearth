@@ -1,0 +1,49 @@
+# Local development. Credentials below are for this Compose stack only.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: hearth
+      POSTGRES_PASSWORD: hearth
+      POSTGRES_DB: hearth
+    volumes:
+      - hearth-postgres:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hearth -d hearth"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://hearth:hearth@postgres:5432/hearth
+      JWT_SECRET: local-dev-jwt-secret
+      JWT_EXPIRES_IN: 12h
+      SEED_ADMIN_EMAIL: admin@hearth.local
+      SEED_ADMIN_PASSWORD: local-admin-pass
+      BCRYPT_ROUNDS: 10
+      PORT: 3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  hearth-postgres:
