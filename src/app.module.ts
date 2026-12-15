@@ -9,6 +9,7 @@ import { RolesGuard } from './common/guards/roles.guard';
 import { DatabaseModule } from './database/database.module';
 import { EntriesModule } from './entries/entries.module';
 import { HealthModule } from './health/health.module';
+import { RootController } from './root.controller';
 import { SeedModule } from './seed/seed.module';
 import { SeedService } from './seed/seed.service';
 import { UsersModule } from './users/users.module';
@@ -27,6 +28,7 @@ import { UsersModule } from './users/users.module';
     HealthModule,
     SeedModule,
   ],
+  controllers: [RootController],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },

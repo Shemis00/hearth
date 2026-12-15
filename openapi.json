@@ -1,6 +1,28 @@
 {
   "openapi": "3.0.0",
   "paths": {
+    "/api": {
+      "get": {
+        "operationId": "RootController_index",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RootResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "API index",
+        "tags": [
+          "root"
+        ]
+      }
+    },
     "/api/users": {
       "get": {
         "operationId": "UsersController_list",
@@ -649,6 +671,43 @@
       }
     },
     "schemas": {
+      "RootResponseDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Hearth CMS API"
+          },
+          "health": {
+            "type": "string",
+            "example": "/api/health"
+          },
+          "docs": {
+            "type": "string",
+            "example": "/api/docs"
+          },
+          "openapi": {
+            "type": "string",
+            "example": "/api/openapi.json"
+          },
+          "contentTypes": {
+            "type": "string",
+            "example": "/api/content-types"
+          },
+          "publicEntries": {
+            "type": "string",
+            "example": "/api/public/entries"
+          }
+        },
+        "required": [
+          "name",
+          "health",
+          "docs",
+          "openapi",
+          "contentTypes",
+          "publicEntries"
+        ]
+      },
       "UserResponseDto": {
         "type": "object",
         "properties": {
