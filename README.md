@@ -10,7 +10,7 @@ Local CMS API. One NestJS service, one Postgres database, JWT auth, and typed co
 docker compose up --build
 ```
 
-- API: http://localhost:3000/api
+- API index: http://localhost:3000/api
 - Swagger UI: http://localhost:3000/api/docs
 - OpenAPI: http://localhost:3000/api/openapi.json and [`openapi.json`](openapi.json) in this repo
 

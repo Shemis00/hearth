@@ -23,6 +23,11 @@ describe('auth', () => {
   });
 
   it('serves health and the sample content type without a token', async () => {
+    const root = await request(app.getHttpServer()).get('/api').expect(200);
+    assert.equal(root.body.name, 'Hearth CMS API');
+    assert.equal(root.body.health, '/api/health');
+    assert.equal(root.body.publicEntries, '/api/public/entries');
+
     await request(app.getHttpServer()).get('/api/health').expect(200).expect({ status: 'ok' });
 
     const types = await request(app.getHttpServer()).get('/api/content-types').expect(200);
@@ -177,6 +182,7 @@ describe('auth', () => {
     };
 
     const required = [
+      '/api',
       '/api/health',
       '/api/auth/register',
       '/api/auth/login',
