@@ -59,6 +59,10 @@ curl -s http://localhost:3000/api/public/entries/page/hello
 
 The public routes do not take a token. Drafts are absent from `GET /api/public/entries`, and a draft slug returns 404.
 
+## CI
+
+Every push installs dependencies, runs the tests, and builds the API image.
+
 ## Tests
 
 Start Postgres, then run the suite. Tests use the `hearth_test` database on that server and do not write to `hearth`.
